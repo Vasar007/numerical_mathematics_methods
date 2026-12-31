@@ -22,7 +22,7 @@ jobs:
           - { name: Linux GCC x86, os: ubuntu-24.04, args: -DCMAKE_CXX_COMPILER=g++, cpu: x86 }
           - { name: Linux Clang x86, os: ubuntu-24.04, args: -DCMAKE_CXX_COMPILER=clang++, cpu: x86 }
           - { name: Windows MSVC, os: windows-2025, args: '-A x64' }
-          - { name: macOS AppleClang, os: macos-15 }
+          - { name: macOS AppleClang, os: macos-26-intel }
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
