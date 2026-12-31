@@ -497,7 +497,7 @@ public:
     }
 
 
-    void swap(matrix& other) noexcept(std::is_nothrow_swappable_v<container>)
+    void swap(matrix& other) noexcept(std::is_nothrow_swappable_v<data_container>)
     {
         std::swap(_data, other.data());
     }
