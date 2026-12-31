@@ -2,8 +2,10 @@
 
 #pragma once
 
+#include <algorithm>
 #include <iostream>
 #include <iterator>
+#include <limits>
 #include <string_view>
 
 
