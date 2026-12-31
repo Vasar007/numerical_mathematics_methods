@@ -10,7 +10,7 @@ Explain the **details** for making this change. What existing problem does the p
 
 **Test plan (required)**
 Demonstrate the code is solid. Example: The exact commands you ran and their output, screenshots / videos if the pull request changes UI.
-<!-- Make sure tests pass on both Travis and Circle CI. -->
+<!-- Make sure tests pass on GitHub Actions. -->
 
 **Code formatting**
 <!-- See the simple style guide. -->

@@ -1,0 +1,41 @@
+name: C++ build
+
+on:
+  push:
+    branches: [master, develop]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: ${{ matrix.target.name }} / ${{ matrix.config }}
+    runs-on: ${{ matrix.target.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        config: [Debug, Release]
+        target:
+          - { name: Linux GCC, os: ubuntu-24.04, args: -DCMAKE_CXX_COMPILER=g++ }
+          - { name: Linux Clang, os: ubuntu-24.04, args: -DCMAKE_CXX_COMPILER=clang++ }
+          - { name: Linux GCC x86, os: ubuntu-24.04, args: -DCMAKE_CXX_COMPILER=g++, cpu: x86 }
+          - { name: Linux Clang x86, os: ubuntu-24.04, args: -DCMAKE_CXX_COMPILER=clang++, cpu: x86 }
+          - { name: Windows MSVC, os: windows-2025, args: '-A x64' }
+          - { name: macOS AppleClang, os: macos-15 }
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install 32-bit libraries
+        if: matrix.target.cpu == 'x86'
+        run: sudo apt-get update && sudo apt-get install -y g++-multilib
+      - name: Configure
+        run: >
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=${{ matrix.config }}
+          -DTARGET_CPU=${{ matrix.target.cpu || 'amd64' }} ${{ matrix.target.args }}
+      - name: Build
+        run: cmake --build build --config ${{ matrix.config }} --parallel 2
+      - name: Test
+        run: ctest --test-dir build -C ${{ matrix.config }} --output-on-failure --no-tests=error
