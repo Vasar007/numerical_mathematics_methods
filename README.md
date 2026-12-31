@@ -1,7 +1,7 @@
 # numerical_mathematics_methods
 
 [![License](https://img.shields.io/hexpm/l/plug.svg)](https://github.com/Vasar007/numerical_mathematics_methods/blob/master/LICENSE)
-[![Build Status](https://travis-ci.com/Vasar007/numerical_mathematics_methods.svg?branch=master)](https://travis-ci.com/Vasar007/numerical_mathematics_methods)
+[![C++ build](https://github.com/Vasar007/numerical_mathematics_methods/actions/workflows/cpp.yml/badge.svg?branch=master)](https://github.com/Vasar007/numerical_mathematics_methods/actions/workflows/cpp.yml)
 [![CodeFactor](https://www.codefactor.io/repository/github/vasar007/numerical_mathematics_methods/badge)](https://www.codefactor.io/repository/github/vasar007/numerical_mathematics_methods)
 
 Implementation of some numerical mathematics methods.

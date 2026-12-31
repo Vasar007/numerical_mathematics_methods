@@ -10,7 +10,7 @@
 #include <string>
 #include <cmath>
 #include <cassert>
-#include <iterator>
+#include <limits>
 #include <type_traits>
 
 #include "cx_math.h"
@@ -325,7 +325,7 @@ public:
     }
 
 
-    void swap(cx_matrix& other) noexcept(std::is_nothrow_swappable_v<container>)
+    void swap(cx_matrix& other) noexcept(std::is_nothrow_swappable_v<data_container>)
     {
         std::swap(_data, other.data());
     }

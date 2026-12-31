@@ -5,7 +5,9 @@
 #include <iostream>
 #include <array>
 #include <cassert>
+#include <cstdint>
 #include <iterator>
+#include <limits>
 #include <algorithm>
 
 #include "cx_math.h"
@@ -35,7 +37,7 @@ constexpr double PI2       = static_cast<double>(cx::detail::pi()) * 2.0;
 
 } // anonymous namespace
 
-enum class function_type : uint8_t
+enum class function_type : std::uint8_t
 {
     SIN,
     COS
